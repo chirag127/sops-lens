@@ -5,3 +5,19 @@ jobs:
     uses: chirag127/workflows/.github/workflows/ci-vsc-ext.yml@main
     secrets: inherit
 # retrigger: 2026-07-03 (chirag127/workflows dagger fix)
+
+  npm-lock:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run compile
+      - run: npm run site:build
